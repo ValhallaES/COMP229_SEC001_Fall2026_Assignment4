@@ -2,7 +2,6 @@ import Project from "../models/project.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
 
-// POST /api/projects - add new project
 const create = async (req, res) => {
   const project = new Project(req.body);
   try {
@@ -18,7 +17,6 @@ const create = async (req, res) => {
   }
 };
 
-// GET /api/projects - get all projects
 const list = async (req, res) => {
   try {
     const projects = await Project.find();
@@ -30,7 +28,6 @@ const list = async (req, res) => {
   }
 };
 
-// Runs for every route with :projectId - loads the project into req.project
 const projectByID = async (req, res, next, id) => {
   try {
     const project = await Project.findById(id);
@@ -47,12 +44,10 @@ const projectByID = async (req, res, next, id) => {
   }
 };
 
-// GET /api/projects/:id - get project by id
 const read = (req, res) => {
   return res.json(req.project);
 };
 
-// PUT /api/projects/:id - update project by id
 const update = async (req, res) => {
   try {
     let project = req.project;
@@ -66,7 +61,6 @@ const update = async (req, res) => {
   }
 };
 
-// DELETE /api/projects/:id - remove project by id
 const remove = async (req, res) => {
   try {
     const project = req.project;
@@ -79,7 +73,6 @@ const remove = async (req, res) => {
   }
 };
 
-// DELETE /api/projects - remove all projects
 const removeAll = async (req, res) => {
   try {
     const result = await Project.deleteMany({});

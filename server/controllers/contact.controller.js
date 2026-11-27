@@ -2,7 +2,6 @@ import Contact from "../models/contact.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
 
-// POST /api/contacts - add new contact
 const create = async (req, res) => {
   const contact = new Contact(req.body);
   try {
@@ -18,10 +17,9 @@ const create = async (req, res) => {
   }
 };
 
-// GET /api/contacts - get all contacts
 const list = async (req, res) => {
   try {
-    const contacts = await Contact.find();
+    const contacts = await Contact.find().sort({ _id: -1 });
     res.json(contacts);
   } catch (err) {
     return res.status(400).json({
@@ -30,7 +28,6 @@ const list = async (req, res) => {
   }
 };
 
-// Runs for every route with :contactId - loads the contact into req.contact
 const contactByID = async (req, res, next, id) => {
   try {
     const contact = await Contact.findById(id);
@@ -47,12 +44,10 @@ const contactByID = async (req, res, next, id) => {
   }
 };
 
-// GET /api/contacts/:id - get contact by id
 const read = (req, res) => {
   return res.json(req.contact);
 };
 
-// PUT /api/contacts/:id - update contact by id
 const update = async (req, res) => {
   try {
     let contact = req.contact;
@@ -66,7 +61,6 @@ const update = async (req, res) => {
   }
 };
 
-// DELETE /api/contacts/:id - remove contact by id
 const remove = async (req, res) => {
   try {
     const contact = req.contact;
@@ -79,7 +73,6 @@ const remove = async (req, res) => {
   }
 };
 
-// DELETE /api/contacts - remove all contacts
 const removeAll = async (req, res) => {
   try {
     const result = await Contact.deleteMany({});

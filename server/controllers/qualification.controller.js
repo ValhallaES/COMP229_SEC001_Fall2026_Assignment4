@@ -2,7 +2,6 @@ import Qualification from "../models/qualification.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
 
-// POST /api/qualifications - add new qualification
 const create = async (req, res) => {
   const qualification = new Qualification(req.body);
   try {
@@ -18,7 +17,6 @@ const create = async (req, res) => {
   }
 };
 
-// GET /api/qualifications - get all qualifications
 const list = async (req, res) => {
   try {
     const qualifications = await Qualification.find();
@@ -30,7 +28,6 @@ const list = async (req, res) => {
   }
 };
 
-// Runs for every route with :qualificationId - loads the qualification into req.qualification
 const qualificationByID = async (req, res, next, id) => {
   try {
     const qualification = await Qualification.findById(id);
@@ -47,12 +44,10 @@ const qualificationByID = async (req, res, next, id) => {
   }
 };
 
-// GET /api/qualifications/:id - get qualification by id
 const read = (req, res) => {
   return res.json(req.qualification);
 };
 
-// PUT /api/qualifications/:id - update qualification by id
 const update = async (req, res) => {
   try {
     let qualification = req.qualification;
@@ -66,7 +61,6 @@ const update = async (req, res) => {
   }
 };
 
-// DELETE /api/qualifications/:id - remove qualification by id
 const remove = async (req, res) => {
   try {
     const qualification = req.qualification;
@@ -79,7 +73,6 @@ const remove = async (req, res) => {
   }
 };
 
-// DELETE /api/qualifications - remove all qualifications
 const removeAll = async (req, res) => {
   try {
     const result = await Qualification.deleteMany({});

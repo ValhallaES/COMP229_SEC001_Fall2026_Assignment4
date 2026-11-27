@@ -9,6 +9,7 @@
     "client": "vite client",
     "server": "nodemon server.js",
     "start": "node server.js",
+    "seed-admin": "node server/seed-admin.js",
     "build": "vite build client",
     "lint": "eslint client"
   },

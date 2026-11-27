@@ -6,6 +6,11 @@ import Projects from './Projects';
 import Education from './Educations';
 import Services from './Services';
 import Contact from './Contact';
+import Signin from './Signin';
+import Signup from './Signup';
+import Messages from './Messages';
+import Users from './Users';
+import PrivateRoute from './lib/PrivateRoute';
 
 function App() {
   return (
@@ -19,6 +24,11 @@ function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/signin" element={<Signin />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/messages" element={<PrivateRoute><Messages /></PrivateRoute>} />
+          <Route path="/users" element={<PrivateRoute adminOnly><Users /></PrivateRoute>} />
+          <Route path="*" element={<h2>Page not found</h2>} />
         </Routes>
       </div>
     </Router>

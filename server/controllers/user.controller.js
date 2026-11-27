@@ -2,9 +2,9 @@ import User from "../models/user.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
 
-// POST /api/users - add new user (sign up)
 const create = async (req, res) => {
-  const user = new User(req.body);
+  const { name, email, password } = req.body;
+  const user = new User({ name, email, password, role: "user" });
   try {
     await user.save();
     return res.status(200).json({
@@ -17,10 +17,9 @@ const create = async (req, res) => {
   }
 };
 
-// GET /api/users - get all users (passwords are never returned)
 const list = async (req, res) => {
   try {
-    const users = await User.find().select("name email updated created");
+    const users = await User.find().select("name email role updated created");
     res.json(users);
   } catch (err) {
     return res.status(400).json({
@@ -29,7 +28,6 @@ const list = async (req, res) => {
   }
 };
 
-// Runs for every route with :userId - loads the user into req.profile
 const userByID = async (req, res, next, id) => {
   try {
     const user = await User.findById(id);
@@ -46,18 +44,22 @@ const userByID = async (req, res, next, id) => {
   }
 };
 
-// GET /api/users/:id - get user by id
 const read = (req, res) => {
   req.profile.hashed_password = undefined;
   req.profile.salt = undefined;
   return res.json(req.profile);
 };
 
-// PUT /api/users/:id - update user by id
 const update = async (req, res) => {
   try {
+    const changes = { ...req.body };
+    delete changes._id;
+    delete changes.hashed_password;
+    delete changes.salt;
+    if (!req.isAdmin) delete changes.role;
+    if (!changes.password) delete changes.password;
     let user = req.profile;
-    user = extend(user, req.body);
+    user = extend(user, changes);
     user.updated = Date.now();
     await user.save();
     user.hashed_password = undefined;
@@ -70,7 +72,6 @@ const update = async (req, res) => {
   }
 };
 
-// DELETE /api/users/:id - remove user by id
 const remove = async (req, res) => {
   try {
     const user = req.profile;
@@ -85,7 +86,6 @@ const remove = async (req, res) => {
   }
 };
 
-// DELETE /api/users - remove all users
 const removeAll = async (req, res) => {
   try {
     const result = await User.deleteMany({});

@@ -28,5 +28,4 @@ const ProjectSchema = new mongoose.Schema({
   },
 });
 
-// Collection name: projects
 export default mongoose.model("Project", ProjectSchema);

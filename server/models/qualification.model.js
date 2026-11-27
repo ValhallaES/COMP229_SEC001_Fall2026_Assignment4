@@ -28,5 +28,4 @@ const QualificationSchema = new mongoose.Schema({
   },
 });
 
-// Collection name: qualifications
 export default mongoose.model("Qualification", QualificationSchema);

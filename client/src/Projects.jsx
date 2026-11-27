@@ -1,36 +1,39 @@
-export default function Projects() {
-    const projectList = [
-        {
-            id: 1,
-            title: "Focus-Tracking Web App",
-            role: "Full-Stack Developer",
-            description: "Designed and built the backend architecture for a task logging application using Express and MongoDB, implementing custom database schemas and server routing.",
-            image: "/project1.png"
-        },
-        {
-            id: 2,
-            title: "Sunlit Noodles Restaurant Site",
-            role: "Front-End Developer",
-            description: "Developed a dynamic restaurant website featuring jQuery user interface animations, Giphy API integration, and automated testing scripts.",
-            image: "/project2.png"
-        },
-    ];
+import ItemManager from './components/ItemManager.jsx'
+import { projectApi } from './lib/api-crud.js'
+import { formatDate } from './lib/format.js'
 
-    return (
-        <div>
-            <h2>My Projects</h2>
-            <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-                {projectList.map(p => (
-                    <div key={p.id} style={{ border: '1px solid #e0e0e0', padding: '1.5rem', width: '300px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                        <div style={{ width: '100%', height: '150px', backgroundColor: '#f0f0f0', marginBottom: '1rem', borderRadius: '4px' }}>
-                            <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
-                        </div>
-                        <h3 style={{ marginTop: '0' }}>{p.title}</h3>
-                        <p style={{ color: '#007bff', fontWeight: 'bold' }}>Role: {p.role}</p>
-                        <p style={{ fontSize: '0.95rem', color: '#444' }}>{p.description}</p>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+const projectFields = [
+  { name: 'title', label: 'Project Title', required: true },
+  { name: 'description', label: 'Description', type: 'textarea' },
+  { name: 'completion', label: 'Completion Date', type: 'date' },
+  { name: 'firstname', label: 'First Name' },
+  { name: 'lastname', label: 'Last Name' },
+  { name: 'email', label: 'Email', type: 'email' },
+]
+
+const renderProject = (p) => (
+  <>
+    <h3 style={{ marginTop: 0 }}>{p.title}</h3>
+    {p.description && <p style={{ fontSize: '0.95rem', color: 'var(--text)', lineHeight: 1.5 }}>{p.description}</p>}
+    {p.completion && <p style={{ color: 'var(--link)', fontWeight: 'bold', marginTop: '0.75rem' }}>Completed: {formatDate(p.completion)}</p>}
+    {(p.firstname || p.lastname) && (
+      <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
+        By {p.firstname} {p.lastname}{p.email ? ` (${p.email})` : ''}
+      </p>
+    )}
+  </>
+)
+
+export default function Projects() {
+  return (
+    <ItemManager
+      title="My Projects"
+      itemName="Project"
+      api={projectApi}
+      fields={projectFields}
+      renderItem={renderProject}
+      layout="grid"
+      emptyText="No projects yet."
+    />
+  )
 }
