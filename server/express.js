@@ -1,4 +1,7 @@
 import express from "express";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import cookieParser from "cookie-parser";
 import compress from "compression";
 import cors from "cors";
@@ -23,6 +26,14 @@ app.use("/", authRoutes);
 app.use("/", contactRoutes);
 app.use("/", projectRoutes);
 app.use("/", qualificationRoutes);
+
+const clientDist = path.join(path.dirname(fileURLToPath(import.meta.url)), "../client/dist");
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^\/(?!api\/|auth\/).*/, (req, res) => {
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
 
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.12"
+  },
   "license": "MIT",
   "scripts": {
     "dev": "concurrently \"vite client\" \"nodemon server.js\"",
