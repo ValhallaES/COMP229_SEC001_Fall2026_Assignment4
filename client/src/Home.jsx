@@ -21,6 +21,9 @@ export default function Home() {
       <Link to="/about" style={{ display: 'inline-block', padding: '10px 20px', fontSize: '1rem', cursor: 'pointer', background: 'var(--accent)', color: '#fff', borderRadius: '5px', textDecoration: 'none' }}>
         Learn More About Me
       </Link>
+      <p style={{ marginTop: '30px', color: 'var(--text-muted)' }}>
+        Final Release – deployed on Render with automatic updates from GitHub.
+      </p>
     </div>
   );
 }
